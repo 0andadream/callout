@@ -1,5 +1,5 @@
 {
-  "note": "On-chain markets cannot be deleted. These were opened while recording the demo video (repeat SOL > $70 takes with different deadlines). They are hidden from the home board and public stats. Direct /m/<pda> and /b/<pda> links still resolve, and the keeper can still settle them.",
+  "note": "On-chain markets cannot be deleted. These were opened while recording the demo video (repeat SOL > $70 takes with different deadlines). They are hidden from the home board and public stats. Direct /m/<pda> and /b/<pda> links still resolve, and the keeper can still settle them. Also hidden: SOL > $80 12/31 market opened to test /api/open.",
   "pdas": [
     "EDGQF2UPGWX6HqfM4t7jwTCdtQPqC1nMEZbHzXBFXAty",
     "5smTJ72GfDfiitHv5ipWi1ezLAsrowHLHrvpwjsjwtoM",
@@ -7,6 +7,7 @@
     "XVF1YFkvAcjhfC9bWpJ36XJviAXHvogbEYrWJuA9S1z",
     "3SCfEMjYvmLqCGJmLjZWhMZouG9ovQzDNouu6eAVsoRW",
     "9Lh5Zcy6UCxdLjMBpYmi6xY7QdFEgg38o8iFvJimWnsN",
-    "3maXWQV7CybTMPKm8x3zm6MZfcJ8BZnhe6yJfrGRj1c7"
+    "3maXWQV7CybTMPKm8x3zm6MZfcJ8BZnhe6yJfrGRj1c7",
+    "6LNctqKJAhYoRRauBp5bV97v4vYFdPCQcjZLLkf27CYQ"
   ]
 }

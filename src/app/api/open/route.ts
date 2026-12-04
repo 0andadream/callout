@@ -33,8 +33,10 @@ async function paramsOf(req: Request) {
 }
 
 function replyOk(v: any) {
-  const who = v.author?.handle ? `@${v.author.handle} called it. ` : "called it. ";
-  return `${who}${v.question}\n${v.blink}\ndevnet, test money only. pyth settles it.`.toLowerCase();
+  const who = (v.author?.handle ? `@${v.author.handle} called it. ` : "called it. ").toLowerCase();
+  const q = String(v.question || "").toLowerCase();
+  // Blink PDAs are base58 and case-sensitive — never lowercase the link.
+  return `${who}${q}\n${v.blink}\ndevnet, test money only. pyth settles it.`;
 }
 function replyNo(reason: string) {
   const r = (reason || "couldn't open a market from that.").replace(/\s+/g, " ").trim();
