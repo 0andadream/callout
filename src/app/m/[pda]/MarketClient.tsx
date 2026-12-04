@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Transaction } from "@solana/web3.js";
 import { Buffer } from "buffer";
 import { timeLeft } from "@/components/MarketCard";
-import OddsChart from "@/components/OddsChart";
+import CandleChart from "@/components/CandleChart";
 import { useWallet } from "@/components/Wallet";
 import { getBurner, api, signAndSend, placeBet, claim as claimBurner } from "@/components/burner";
 
@@ -20,8 +20,12 @@ export default function MarketClient({ pda }: { pda: string }) {
   const [now, setNow] = useState(Date.now());
   const [price, setPrice] = useState<any>(null);
   const [mode, setMode] = useState<"burner" | "wallet">("burner");
+  const [tape, setTape] = useState<any>(null);
 
-  const load = () => fetch(`/api/markets/${pda}`).then((r) => r.json()).then(setD);
+  const load = () => {
+    fetch(`/api/markets/${pda}`).then((r) => r.json()).then(setD);
+    fetch(`/api/markets/${pda}/trades`).then((r) => r.json()).then((j) => { if (j.seed) setTape(j); });
+  };
   useEffect(() => { load(); const t = setInterval(load, 15000); const c = setInterval(() => setNow(Date.now()), 1000); return () => { clearInterval(t); clearInterval(c); }; }, [pda]);
   useEffect(() => { import("@/components/burner").then((b) => setKp(b.getBurner())); }, []);
   const m = d?.market;
@@ -121,8 +125,12 @@ export default function MarketClient({ pda }: { pda: string }) {
           {m.claim.asset} {m.claim.direction} {m.claim.strikeText} · {new Date(m.claim.deadline * 1000).toUTCString().slice(0, 22)} UTC · {m.resolution ? "resolved" : timeLeft(secs)}
         </div>
 
-        <div style={{ margin: "18px 0 8px" }}>
-          <OddsChart open={m.seedBps / 10000} now={m.yesPrice} createdAt={m.createdAt} deadline={m.claim.deadline * 1000} points={m.history} />
+        <div style={{ margin: "14px 0 8px" }}>
+          {tape?.seed ? (
+            <CandleChart seed={tape.seed} trades={tape.trades || []} yes={tape.yes ?? m.yesPrice} />
+          ) : (
+            <div className="candle-plot" style={{ display: "flex", alignItems: "center", justifyContent: "center", color: "var(--mute)", fontSize: 13 }}>Loading tape…</div>
+          )}
         </div>
         <div className="row" style={{ justifyContent: "space-between", marginBottom: 18 }}>
           <div><div style={{ fontSize: 11, color: "var(--mute)", letterSpacing: ".06em" }}>YES</div><div className="num" style={{ fontSize: 28, fontWeight: 700, color: "var(--yes)", letterSpacing: "-0.03em" }}>{yes}¢</div></div>

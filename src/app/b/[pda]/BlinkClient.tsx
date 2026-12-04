@@ -5,6 +5,7 @@ import { Buffer } from "buffer";
 import { useWallet } from "@/components/Wallet";
 import { getBurner, api, signAndSend, placeBet } from "@/components/burner";
 import { timeLeft } from "@/components/MarketCard";
+import CandleChart from "@/components/CandleChart";
 
 if (typeof window !== "undefined") (window as any).Buffer ||= Buffer;
 
@@ -17,8 +18,12 @@ export default function BlinkClient({ pda }: { pda: string }) {
   const [msg, setMsg] = useState<any>(null);
   const [mode, setMode] = useState<"wallet" | "burner">("wallet");
   const [w, setW] = useState<any>(null);
+  const [tape, setTape] = useState<any>(null);
 
-  const load = () => fetch(`/api/markets/${pda}`).then((r) => r.json()).then(setD);
+  const load = () => {
+    fetch(`/api/markets/${pda}`).then((r) => r.json()).then(setD);
+    fetch(`/api/markets/${pda}/trades`).then((r) => r.json()).then((j) => { if (j.seed) setTape(j); });
+  };
   useEffect(() => { load(); const t = setInterval(load, 15000); return () => clearInterval(t); }, [pda]);
 
   const pubkey = mode === "wallet" ? wallet?.publicKey : (typeof window !== "undefined" ? getBurner().publicKey.toBase58() : "");
@@ -103,6 +108,9 @@ export default function BlinkClient({ pda }: { pda: string }) {
               . Settles from the on-chain Pyth {m.claim.asset}/USD feed. Gas is on us.
             </p>
           </div>
+          {tape?.seed && (
+            <CandleChart seed={tape.seed} trades={tape.trades || []} yes={tape.yes ?? m.yesPrice} compact />
+          )}
           <div className="odds" aria-hidden><i style={{ width: `${yes}%` }} /></div>
 
           {closed ? (
