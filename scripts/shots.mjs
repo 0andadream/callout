@@ -1,0 +1,20 @@
+// Screenshots of a full flow. Usage: node scripts/shots.mjs <baseUrl> <outDir>
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PW || "playwright-core");
+const BASE = process.argv[2] || "http://localhost:3123";
+const OUT = process.argv[3] || "/workspace/callout/shots";
+const browser = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+const shot = async (n) => { await page.waitForTimeout(800); await page.screenshot({ path: `${OUT}/${n}.png`, fullPage: true }); console.log("shot", n); };
+await page.goto(BASE, { waitUntil: "networkidle" }); await shot("01-home");
+await page.fill(".paste input", process.env.CALL || "$SOL to 72 by sunday");
+await page.click(".paste .btn"); await page.waitForSelector("text=we read it as", { timeout: 60000 }); await shot("02-preview");
+await page.click("text=Open the market"); await page.waitForSelector("text=market is live on Solana", { timeout: 90000 }); await shot("03-created");
+await page.click("text=Open market"); await page.waitForSelector(".bar", { timeout: 60000 }); await page.waitForTimeout(2500); await shot("04-market");
+await page.click("button.big.y"); await page.waitForSelector("text=bought", { timeout: 90000 }); await page.waitForTimeout(2000); await shot("05-bet-yes");
+await page.goto(BASE + "/receipts", { waitUntil: "networkidle" }); await shot("06-receipts");
+await page.goto(BASE + "/how", { waitUntil: "networkidle" }); await shot("07-how");
+const m = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+await m.goto(page.url().replace("/how", "/"), { waitUntil: "networkidle" }); await m.screenshot({ path: `${OUT}/08-mobile-home.png` });
+await browser.close();

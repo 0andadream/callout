@@ -127,7 +127,7 @@ export default function MarketClient({ pda }: { pda: string }) {
               <a className="btn" href={m.blink} target="_blank">Open Blink</a>
               <a className="btn ghost" href={`https://x.com/intent/post?text=${shareText}&url=${encodeURIComponent(m.page)}`} target="_blank">Post on X</a>
             </div>
-            <div className="mono" style={{ color: "var(--mute)", fontSize: 12, marginTop: 10, wordBreak: "break-all" }}>Blink-enabled wallets (Phantom, Backpack, Dialect) unfurl this page link right in the X feed.</div>
+            <div className="mono" style={{ color: "var(--mute)", fontSize: 12, marginTop: 10, wordBreak: "break-all" }}>Open Blink renders the bet on dial.to. Inline unfurl in the X feed needs Dialect registry approval and a Blink-capable extension.</div>
           </section>
           <section className="card">
             <div className="mono" style={{ color: "var(--mute)", fontSize: 12 }}>ON-CHAIN</div>
