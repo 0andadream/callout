@@ -5,7 +5,7 @@ const SITE = process.env.SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Callout · bet on any CT call",
-  description: "Reply @callout under a price call on X. It becomes a live prediction market on Solana that settles itself from Pyth.",
+  description: "Tag @calloutmkt under a price call on X. It becomes a live prediction market on Solana that settles itself from Pyth.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },

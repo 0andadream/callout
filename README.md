@@ -10,13 +10,13 @@
 
 Crypto Twitter makes price calls all day: "SOL flips $75 this week", "BTC under $55k by Sunday". Nobody keeps score, and there is no way to put money on a call at the moment you read it.
 
-Callout fixes that. Paste a post (or reply `@callout` under it) and Callout reads the asset, the price level and the deadline, then opens a **YES/NO prediction market on Solana** for that exact call. Anyone can bet from a plain link, with a wallet or with a free test wallet in the browser, and the market **settles itself from the on-chain Pyth price** when the deadline hits. No admin picks the winner.
+Callout fixes that. Paste a post (or tag `@calloutmkt` under it) and Callout reads the asset, the price level and the deadline, then opens a **YES/NO prediction market on Solana** for that exact call. Anyone can bet from a plain link, with a wallet or with a free test wallet in the browser, and the market **settles itself from the on-chain Pyth price** when the deadline hits. No admin picks the winner.
 
 > The post is the market. The deadline is the settlement. Pyth is the judge.
 
 ## How it works
 
-1. **Post.** Someone calls a price on X. Paste the post link into [callout.up.railway.app](https://callout.up.railway.app) (or tag `@callout`). Callout parses it into a question Pyth can settle, like `SOL > $70 on 12/19 18:00 UTC?`, and shows you the opening odds before anything is created. Every field is editable.
+1. **Post.** Someone calls a price on X. Paste the post link into [callout.up.railway.app](https://callout.up.railway.app) (or tag `@calloutmkt`). Callout parses it into a question Pyth can settle, like `SOL > $70 on 12/19 18:00 UTC?`, and shows you the opening odds before anything is created. Every field is editable.
 2. **Market.** One click opens a real pm-AMM market on Solana at fair odds. It gets its own share page, `/b/<market>`, that works on a phone and unfurls on X with the question and odds. The odds move with every bet and are drawn as candles built from the on-chain swaps.
 3. **Bet and settle.** Tap YES or NO. Connect Phantom, Solflare or Backpack, or use the built-in test wallet that holds 0 SOL, because gas is paid for you. At the deadline Pyth decides, the resolve transaction carries the exact price it used, and winners claim 1 USDC per share.
 
@@ -61,6 +61,16 @@ Built for the [Solana Perps & Prediction Markets hackathon](https://hackathons.s
 | Blink page on a phone | Receipts |
 | --- | --- |
 | <img src="docs/shot-blink-mobile.png" width="300" alt="Blink page on mobile" /> | ![Receipts scoreboard](docs/shot-receipts.png) |
+
+## Tag @calloutmkt
+
+Reply [`@calloutmkt`](https://x.com/calloutmkt) under a price call on X. The bot fetches the parent post, Callout opens a market (or returns the existing one) and the bot replies with the Blink link. Devnet, test money only.
+
+```
+GET https://callout.up.railway.app/api/open?url=<x.com/status/url>&format=text
+```
+
+`format=text` returns one short reply line. Without it you get JSON (`ok`, `market`, `blink`, `page`, `question`, `deadline`, `reply`). Same-post or same-claim markets are reused, not opened twice. Assets whose Pyth feed is stale are refused with a friendly reply. The paste box on the site still works if you want to edit the date first.
 
 ## Quickstart
 
@@ -107,7 +117,7 @@ CT makes price calls all day. "BTC $100k by end of month." "SOL flips 75 this we
 
 ## What Callout does
 
-Reply `@callout` under a price call (or paste the link on the site). Callout parses the asset, the direction, the strike and the deadline into a question Pyth can settle, like `SOL > $72 on 12/06 23:59 UTC?`. It opens a pm-AMM market at fair odds and replies with a Blink. The market lives on Solana from that moment on.
+Tag `@calloutmkt` under a price call (or paste the link on the site). Callout parses the asset, the direction, the strike and the deadline into a question Pyth can settle, like `SOL > $72 on 12/06 23:59 UTC?`. It opens a pm-AMM market at fair odds and replies with a Blink. The market lives on Solana from that moment on.
 
 > The post is the market. The deadline is the settlement. Pyth is the judge.
 
@@ -128,7 +138,7 @@ The other 11 scanned accounts had no dated price target in the window, so they a
 
 ```mermaid
 flowchart TB
-    X["X post / @callout mention"] --> Parse["lib/claim.cjs parser"]
+    X["X post / @calloutmkt mention"] --> Parse["lib/claim.cjs parser"]
     Paste["paste box on /"] --> Parse
     Pyth["Pyth PriceUpdateV2 accounts (Solana mainnet)"] --> Odds["fair odds + spot"]
     Parse --> Odds

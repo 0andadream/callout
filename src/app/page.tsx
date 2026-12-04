@@ -57,7 +57,7 @@ export default function Home() {
   return (
     <main>
       <section className="hero">
-        <div className="eyebrow">reply <b>@callout</b> under any price call</div>
+        <div className="eyebrow">tag <b>@calloutmkt</b> under any price call</div>
         <h1>CT talks.<br /><em>Now it pays.</em></h1>
         <p className="lede">Every “SOL to 100 by Friday” on your timeline becomes a live prediction market on Solana. Bet YES or NO from the post. Pyth settles it at the deadline.</p>
         <div className="paste">
@@ -109,7 +109,7 @@ export default function Home() {
       )}
 
       <section className="steps">
-        <article className="card"><div className="n">01</div><h3>Someone calls it</h3><p>“SOL to 100 by Friday.” Reply @callout, or paste the post here.</p></article>
+        <article className="card"><div className="n">01</div><h3>Someone calls it</h3><p>“SOL to 100 by Friday.” Tag @calloutmkt, or paste the post here.</p></article>
         <article className="card"><div className="n">02</div><h3>It becomes a market</h3><p>Asset, price and date are read off the post. A pm-AMM market opens at fair odds from Pyth.</p></article>
         <article className="card"><div className="n">03</div><h3>Bet in one tap</h3><p>The share link is a Blink. YES or NO, gas paid for you — wallet or a test key in the browser.</p></article>
         <article className="card"><div className="n">04</div><h3>Pyth settles it</h3><p>At the deadline the on-chain Pyth price decides. Winners claim 1 USDC a share.</p></article>
