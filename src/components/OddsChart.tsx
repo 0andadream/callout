@@ -9,7 +9,9 @@ export default function OddsChart({
     pts.push({ t: end, yes: now });
   }
   const t0 = pts[0].t;
-  const t1 = Math.max(end, deadline || end, ...pts.map((p) => p.t));
+  const lastT = Math.max(end, ...pts.map((p) => p.t));
+  // Scale to the observed window (not the deadline) so early trading isn't a thin spike.
+  const t1 = lastT + Math.max(60_000, (lastT - t0) * 0.08);
   const span = Math.max(1, t1 - t0);
   const W = 640, H = 200, padL = 8, padR = 48, padT = 16, padB = 20;
   const x = (t: number) => padL + ((t - t0) / span) * (W - padL - padR);

@@ -89,9 +89,12 @@ export default function BlinkClient({ pda }: { pda: string }) {
   return (
     <main className="blink-page">
       <article className="blink-card">
-        <img className="hero-img" src={`/api/og/${pda}`} alt="" />
         <div className="body">
           <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <img src="/icon.png" width={40} height={40} alt="" style={{ borderRadius: 8 }} />
+              <span style={{ color: "var(--mute)", fontSize: 13 }}>callout.up.railway.app</span>
+            </div>
             {m.author && <div style={{ color: "var(--mute)", fontSize: 13, marginBottom: 6 }}>@{m.author.handle} called it</div>}
             <h2>{m.question}</h2>
             <p className="desc">
