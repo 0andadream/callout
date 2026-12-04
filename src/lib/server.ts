@@ -9,7 +9,7 @@ export const pyth = req("./lib/pyth.cjs");
 export const receipts = (() => { try { return req("./lib/receipts.json"); } catch { return null; } })();
 
 export const SITE = (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-export const CAIP = process.env.SOLANA_CLUSTER === "mainnet"
+export const CAIP = /^mainnet/.test(process.env.SOLANA_CLUSTER || "")
   ? "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
   : "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
 export const ACTION_HEADERS: Record<string, string> = {
@@ -25,7 +25,7 @@ export const json = (body: unknown, status = 200, headers: Record<string, string
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...headers } });
 export const actionJson = (body: unknown, status = 200) => json(body, status, ACTION_HEADERS);
 export const blinkUrl = (pda: string) =>
-  `https://dial.to/?action=${encodeURIComponent(`solana-action:${SITE}/api/actions/bet/${pda}`)}${process.env.SOLANA_CLUSTER === "mainnet" ? "" : "&cluster=devnet"}`;
+  `https://dial.to/?action=${encodeURIComponent(`solana-action:${SITE}/api/actions/bet/${pda}`)}${/^mainnet/.test(process.env.SOLANA_CLUSTER || "") ? "" : "&cluster=devnet"}`;
 
 export function clientIp(req: Request) {
   return (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
