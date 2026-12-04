@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" width="160" alt="Callout" />
+</p>
+
 # Callout
 
 **CT talks. Now it pays.**

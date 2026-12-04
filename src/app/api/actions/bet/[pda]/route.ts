@@ -1,4 +1,4 @@
-import { chain, db, SITE, actionJson, ACTION_HEADERS, rateLimit, clientIp } from "@/lib/server";
+import { chain, db, SITE, ICON, actionJson, ACTION_HEADERS, rateLimit, clientIp } from "@/lib/server";
 export const dynamic = "force-dynamic";
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
@@ -9,7 +9,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ pda: st
   if (!rec) return actionJson({ message: "Unknown Callout market" }, 404);
   const m = await chain.fetchMarket(pda).catch(() => null);
   const s = m ? chain.summarize(m) : null;
-  const icon = `${SITE}/api/og/${pda}`;
+  const icon = ICON;
   const who = rec.author ? `@${rec.author.handle} called it` : "A Callout market";
   const base = `${SITE}/api/actions/bet/${pda}`;
   if (!s || s.resolved || s.expired) {

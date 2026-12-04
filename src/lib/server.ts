@@ -9,6 +9,7 @@ export const pyth = req("./lib/pyth.cjs");
 export const receipts = (() => { try { return req("./lib/receipts.json"); } catch { return null; } })();
 
 export const SITE = (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+export const ICON = `${SITE}/icon.png`;
 export const CAIP = /^mainnet/.test(process.env.SOLANA_CLUSTER || "")
   ? "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
   : "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1";

@@ -11,8 +11,7 @@ a { color:inherit; }
 .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
 .nav { display:flex; align-items:center; gap:22px; padding:20px 0; }
 .logo { font-family:Unbounded; font-weight:800; letter-spacing:.06em; font-size:18px; display:flex; align-items:center; gap:10px; text-decoration:none; }
-.dot { width:12px; height:12px; border-radius:50%; background:var(--lime); box-shadow:0 0 18px var(--lime); animation:pulse 2s infinite; }
-@keyframes pulse { 50% { opacity:.45 } }
+.logo img { width:36px; height:36px; display:block; border-radius:9px; }
 .nav a.l { color:var(--mute); text-decoration:none; font-size:15px; } .nav a.l:hover { color:var(--paper); }
 .pill { font-family:"DM Mono"; font-size:12px; padding:4px 10px; border:1px solid var(--line); border-radius:99px; color:var(--mute); }
 .mono { font-family:"DM Mono", monospace; }

@@ -1,7 +1,7 @@
-import { chain, db, SITE, actionJson, ACTION_HEADERS, clientIp, rateLimit } from "@/lib/server";
+import { chain, db, SITE, ICON, actionJson, ACTION_HEADERS, clientIp, rateLimit } from "@/lib/server";
 export const dynamic = "force-dynamic";
 export function GET() {
-  return actionJson({ type: "action", icon: `${SITE}/icon.png`, title: "Callout test money", description: "50 test mUSDC on Solana devnet. Gas is on us.", label: "Get 50 test mUSDC" });
+  return actionJson({ type: "action", icon: ICON, title: "Callout test money", description: "50 test mUSDC on Solana devnet. Gas is on us.", label: "Get 50 test mUSDC" });
 }
 export async function POST(req: Request) {
   let account = ""; try { account = (await req.json()).account; } catch {}

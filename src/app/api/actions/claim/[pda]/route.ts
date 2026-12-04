@@ -1,8 +1,8 @@
-import { chain, actionJson, ACTION_HEADERS } from "@/lib/server";
+import { chain, ICON, actionJson, ACTION_HEADERS } from "@/lib/server";
 export const dynamic = "force-dynamic";
 export async function GET(_r: Request, { params }: { params: Promise<{ pda: string }> }) {
   const { pda } = await params;
-  return actionJson({ type: "action", icon: `${process.env.SITE_URL}/api/og/${pda}`, title: "Claim Callout winnings", description: "1 mUSDC per winning share.", label: "Claim" });
+  return actionJson({ type: "action", icon: ICON, title: "Claim Callout winnings", description: "1 mUSDC per winning share.", label: "Claim" });
 }
 export async function POST(req: Request, { params }: { params: Promise<{ pda: string }> }) {
   const { pda } = await params;
