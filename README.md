@@ -167,6 +167,7 @@ At the deadline the keeper (or anyone, via `/api/resolve/<market>`) reads the Py
 - **X unfurl.** Share the `/b/<market>` link. It carries a `summary_large_image` card (question + odds). Inline Blink rendering inside the X feed still needs Dialect registry approval (email hello@dialect.to) and a Blink-capable extension; Phantom has dropped Blink rendering.
 - **dial.to.** The usual interstitial (`https://dial.to/?action=solana-action:<action-url>&cluster=devnet`) is currently down — Vercel returns `DEPLOYMENT_PAUSED` for the whole dial.to deployment (any URL, including the homepage). The Action API itself is fine. Callout’s own `/b/<market>` page is the working Blink.
 - **Price calls only.** "ETH looks weak" isn't a call. No number and no direction, no market.
+- **Hidden demo markets.** Seven extra SOL > $70 markets opened while recording the demo are hidden from the home board (see `lib/hidden-markets.json`). Their `/m/` and `/b/` links still work, and the keeper can still settle them.
 - **Devnet.** All money is test mUSDC.
 
 ## License
