@@ -4,20 +4,45 @@
 
 # Callout
 
-**CT talks. Now it pays.**
+**Bet on any CT price call, right from the post.**
 
-Every "SOL to 100 by Friday" on your timeline becomes a live YES/NO market on Solana. Bet from the post. Pyth settles it at the deadline.
+## What is Callout?
 
-## Demo
+Crypto Twitter makes price calls all day: "SOL flips $75 this week", "BTC under $55k by Sunday". Nobody keeps score, and there is no way to put money on a call at the moment you read it.
 
-[![Callout market page: SOL above $72 by Sunday, YES 25% / NO 75%, a gasless test wallet holding YES shares](docs/05-bet-yes.png)](https://callout.up.railway.app)
+Callout fixes that. Paste a post (or reply `@callout` under it) and Callout reads the asset, the price level and the deadline, then opens a **YES/NO prediction market on Solana** for that exact call. Anyone can bet from a plain link, with a wallet or with a free test wallet in the browser, and the market **settles itself from the on-chain Pyth price** when the deadline hits. No admin picks the winner.
 
-Live site (devnet, test money only): [https://callout.up.railway.app](https://callout.up.railway.app)
+> The post is the market. The deadline is the settlement. Pyth is the judge.
+
+## How it works
+
+1. **Post.** Someone calls a price on X. Paste the post link into [callout.up.railway.app](https://callout.up.railway.app) (or tag `@callout`). Callout parses it into a question Pyth can settle, like `SOL > $70 on 12/19 18:00 UTC?`, and shows you the opening odds before anything is created. Every field is editable.
+2. **Market.** One click opens a real pm-AMM market on Solana at fair odds. It gets its own share page, `/b/<market>`, that works on a phone and unfurls on X with the question and odds. The odds move with every bet and are drawn as candles built from the on-chain swaps.
+3. **Bet and settle.** Tap YES or NO. Connect Phantom, Solflare or Backpack, or use the built-in test wallet that holds 0 SOL, because gas is paid for you. At the deadline Pyth decides, the resolve transaction carries the exact price it used, and winners claim 1 USDC per share.
+
+## Who it's for
+
+- **CT readers** who want to back (or fade) a call the moment they see it, instead of screenshotting it for later.
+- **Callers** who want their calls to count, with a public scoreboard. [Receipts](https://callout.up.railway.app/receipts) scores real calls against real prices, and each open call has a **Copy bet** button.
+- **Builders** who want a working example of Solana Actions, Blinks, pm-AMM and Pyth settlement in one small app.
+
+## Try it
+
+Live site (Solana devnet, test money only): **[callout.up.railway.app](https://callout.up.railway.app)**
+
+| Market | Bet (Blink page) |
+| --- | --- |
+| @rektcapital: BTC < $55k at 12/06 23:59 UTC? | [open](https://callout.up.railway.app/b/9xetUR29ByJgwZPg63UFhG9wyv1BxFUjokjxGVvZAB8L) |
+| @KoroushAK: BTC < $50k at 12/17 14:59 UTC? | [open](https://callout.up.railway.app/b/2zPokcXuMSiAbZsHwLvwCDh2yPmKjm467dcu2jpxJRTx) |
+| @CryptoTony__: BTC < $45k at 12/18 09:58 UTC? | [open](https://callout.up.railway.app/b/7DrbXrrFkwDyx7eQQrb3cXXy49tBfWPujBGytuM8hhft) |
+| @mrbrown_nft: SOL > $70 at 12/19 18:00 UTC? (made in the demo video) | [open](https://callout.up.railway.app/b/Gbg8dbspHZLqtu5GVPZ4c8JEDbcuWjUboRAmWTd1GofJ) |
+
+Pages on the site:
 
 - `/` is the landing page. Paste an X post link (or type a call) and Callout reads the asset, the price and the date, prices it off Pyth, and opens the market.
-- `/m/<market>` is the market page: odds over time, YES/NO in one tap with gas paid for you, and the on-chain proof.
-- `/b/<market>` is the Blink: a compact action card you can share. Connect Phantom, Solflare or Backpack (including mobile deep links), or bet with a test wallet in the browser.
-- `/receipts` is the scoreboard. Real CT posts, real calls, checked against real prices. Open calls get a button to open a market on them.
+- `/m/<market>` is the market page: a candlestick chart of the YES price (1m, 5m, 15m, 1h, built from the on-chain swaps), YES/NO in one tap with gas paid for you, and the on-chain proof.
+- `/b/<market>` is the Blink page: a compact action card you can share, with the same candles. Connect Phantom, Solflare or Backpack (including mobile deep links), or bet with a test wallet in the browser.
+- `/receipts` is the scoreboard. Real CT posts, real calls, checked against real prices. Open calls get **Copy bet** or **Open a market**.
 - `/how` explains exactly how a market settles, including what is still trusted.
 - `/actions.json` and `/api/actions/bet/<market>` are the Solana Action endpoints behind the Blink.
 
