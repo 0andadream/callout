@@ -5,6 +5,7 @@ import { createChart, CandlestickSeries, HistogramSeries, ColorType, CrosshairMo
 export type Trade = { t: number; yes: number; amount?: number; side?: string; sig?: string | null };
 const TFS = [
   { id: "auto", label: "Auto" },
+  { id: "60", label: "1m" },
   { id: "300", label: "5m" },
   { id: "900", label: "15m" },
   { id: "3600", label: "1h" },
@@ -12,6 +13,8 @@ const TFS = [
 
 function pickBucket(t0: number, now: number, nTrades: number) {
   const span = Math.max(1, now - t0);
+  if (span <= 6 * 60) return 15; // brand new market: show each bet as its own candle
+  if (span <= 40 * 60) return 60;
   if (nTrades < 8 || span <= 3 * 3600) return 300;
   if (span <= 24 * 3600) return 900;
   return 3600;
@@ -68,7 +71,7 @@ function fmtTime(ts: number, bucket: number) {
   const pad = (n: number) => String(n).padStart(2, "0");
   const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
   if (bucket >= 86400) return `${d.getUTCDate()} ${mon} ${d.getUTCFullYear()}`;
-  return `${d.getUTCDate()} ${mon} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
+  return `${d.getUTCDate()} ${mon} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}${bucket < 60 ? ":" + pad(d.getUTCSeconds()) : ""} UTC`;
 }
 
 export default function CandleChart({
