@@ -48,6 +48,20 @@ Pages on the site:
 
 Built for the [Solana Perps & Prediction Markets hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets). Markets run on [pm-AMM (Predict)](https://github.com/pm-amm) for the pm-AMM bounty: every Callout market is a pm-AMM market, and every bet is a pm-AMM swap.
 
+## Demo
+
+[![Callout demo video](docs/demo-thumb.png)](docs/demo/callout-demo-landscape.mp4)
+
+**[Watch the 68 second demo](docs/demo/callout-demo-landscape.mp4)** (1920x1080), also as a [vertical cut](docs/demo/callout-demo-portrait.mp4) (1080x1920). It is recorded on the live site: paste a real CT post, read the parsed preview, open a real devnet market, bet from the Blink page with a test wallet that holds 0 SOL, watch the candles move, open Receipts and Copy bet, then see how Pyth settles it.
+
+| Home | Market with candles |
+| --- | --- |
+| ![Home](docs/shot-home.png) | ![Market page with candlestick chart](docs/shot-market.png) |
+
+| Blink page on a phone | Receipts |
+| --- | --- |
+| <img src="docs/shot-blink-mobile.png" width="300" alt="Blink page on mobile" /> | ![Receipts scoreboard](docs/shot-receipts.png) |
+
 ## Quickstart
 
 Node.js 22.
@@ -134,11 +148,13 @@ flowchart TB
 | Pyth reader | Reads Pyth push-feed `PriceUpdateV2` accounts straight from Solana. No API key. Refuses feeds older than 6h | `lib/pyth.cjs`, `lib/feedmap.json` |
 | Opening odds | `P = Φ(±ln(S/K) / (σ√T))`, σ per asset, clamped 3–97% | `lib/claim.cjs` |
 | Markets | pm-AMM `initializeMarket` + `depositLiquidity`, seeded with 100 mUSDC, with a memo tying the market to the post | `lib/chain.cjs` |
+| Blink page | First-party `/b/<market>` action card: wallet or test-wallet bet, candles, OG unfurl | `src/app/b`, `src/components/BlinkClient.tsx` |
+| Odds chart | Candles of the YES price replayed from on-chain swaps (auto, 1m, 5m, 15m, 1h) | `src/components/CandleChart.tsx`, `src/app/api/markets/[pda]/trades` |
 | Gasless bets | pm-AMM `swap` with the keeper as fee payer; the user only signs for their own mUSDC | `lib/chain.cjs`, `src/components/burner.ts` |
 | Solana Actions | `actions.json`, bet, claim and faucet Actions, v2.4 headers, devnet CAIP id | `src/app/api/actions` |
 | Keeper | Resolves due markets from Pyth, tops up test mUSDC, optionally polls X mentions | `lib/keeper.cjs` |
 | X bot | Mention polling and reply drafts. Posts nothing unless `X_AUTO_REPLY=1` and OAuth keys are set | `lib/xbot.cjs` |
-| Receipts | Hand-read calls scored on hourly candles | `data/calls.json`, `scripts/build-receipts.py` |
+| Receipts | Hand-read calls scored on hourly candles, with a Copy bet button on open calls | `data/calls.json`, `scripts/build-receipts.py` |
 
 ### How a market settles
 
