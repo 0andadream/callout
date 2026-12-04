@@ -15,6 +15,21 @@ export default function Home() {
   const [stats, setStats] = useState<any>(null);
 
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const u = q.get("u");
+    if (u) {
+      setUrl(u);
+      preview(u).then((j: any) => {
+        if (!j || !q.get("asset")) return;
+        fetch("/api/prices").then((r) => r.json()).then((p) => {
+          const a = q.get("asset")!;
+          setErr("");
+          setClaim({ ok: true, asset: a, direction: q.get("dir") || "above", strike: Number(q.get("strike")), deadline: Number(q.get("deadline")), spot: p.prices?.[a]?.price, fair: 0.5 });
+        });
+      });
+    }
+  }, []);
+  useEffect(() => {
     const load = () => { fetch("/api/markets").then((r) => r.json()).then((j) => setMarkets(j.markets || [])); fetch("/api/stats").then((r) => r.json()).then(setStats); };
     load(); const t = setInterval(load, 20000); return () => clearInterval(t);
   }, []);
@@ -25,9 +40,10 @@ export default function Home() {
     const isUrl = /^https?:\/\//.test(v) || /^\d{10,}$/.test(v);
     const r = await fetch("/api/callout/preview", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(isUrl ? { url: v } : { text: v }) });
     const j = await r.json(); setBusy(false);
-    if (j.error) return setErr(j.error);
+    if (j.error) { setErr(j.error); return null; }
     setPv(j); setClaim(j.claim.ok ? j.claim : null);
     if (!j.claim.ok) setErr(j.claim.reason);
+    return j;
   }
   async function create() {
     setBusy(true); setErr("");

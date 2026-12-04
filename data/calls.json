@@ -1,0 +1,21 @@
+{
+  "note": "Calls read by hand from real posts (X API reads, 2026-12-04). Undated calls get a 14-day window from the post time.",
+  "scanned": ["CryptoKaleo","Pentosh1","rektcapital","HsakaTrades","CryptoTony__","KoroushAK","DaanCrypto","CredibleCrypto","CryptoCapo_","inversebrah","lochie_sol","CryptoMichNL","Trader_XO","EmperorBTC","blknoiz06","MustStopMurad","SatoshiDropsHQ"],
+  "calls": [
+    {"handle":"CryptoKaleo","id":"2096265947799511367","asset":"BTC","direction":"above","strike":85000,"deadline":"2026-09-12T15:55:00Z","quote":"greater than 50% chance BTC hits $85K within the next week"},
+    {"handle":"CryptoKaleo","id":"2096265947799511367","asset":"BTC","direction":"above","strike":100000,"deadline":"2026-09-30T23:59:00Z","quote":"and $100K+ by the end of the month","suffix":"b"},
+    {"handle":"CryptoKaleo","id":"2097697759365116405","asset":"BTC","direction":"above","strike":100000,"deadline":"2026-09-30T23:59:00Z","quote":"$100K+ by the end of September."},
+    {"handle":"CryptoKaleo","id":"2105353969287451101","asset":"BTC","direction":"above","strike":100000,"deadline":"2026-10-31T23:59:00Z","quote":"higher likelihood we hit $100K by the end of October"},
+    {"handle":"CryptoKaleo","id":"2119857982204707327","asset":"BTC","direction":"above","strike":100000,"window":14,"quote":"I believe BTC makes a run back toward $100K from this range."},
+    {"handle":"lochie_sol","id":"2109595239090631082","asset":"BTC","direction":"above","strike":91000,"window":14,"quote":"I have the same target, but not sure by end of this week. $BTC hits ~91k"},
+    {"handle":"lochie_sol","id":"2111951962111434986","asset":"BTC","direction":"below","strike":80000,"window":14,"quote":"I think we tap the Range low for BTC, have a limit order at 80k"},
+    {"handle":"blknoiz06","id":"2114710641290138085","asset":"BTC","direction":"below","strike":82000,"window":14,"quote":"believe btc & eth have broken mid timeframe trend and will continue to accelerate to downside under 82k/2400"},
+    {"handle":"blknoiz06","id":"2114710641290138085","asset":"ETH","direction":"below","strike":2400,"window":14,"quote":"...under 82k/2400","suffix":"b"},
+    {"handle":"CryptoMichNL","id":"2095051641842028608","asset":"BTC","direction":"above","strike":82700,"window":14,"quote":"Next stop: $82,700 for #Bitcoin."},
+    {"handle":"CryptoMichNL","id":"2121905044006351179","asset":"BTC","direction":"above","strike":70000,"window":14,"quote":"I wouldn't be surprised if we see a bounce to $70,000-72,500"},
+    {"handle":"rektcapital","id":"2125961565509750937","asset":"BTC","direction":"below","strike":53800,"window":14,"quote":"Perfectly repeating a -22% deviation ... would see price drop to ~$53800"},
+    {"handle":"rektcapital","id":"2128531252563292193","asset":"BTC","direction":"below","strike":55000,"deadline":"2026-12-06T23:59:00Z","open":true,"rule":"close","quote":"Let's see if that continues by turning ~$55k into new resistance by end of the week"},
+    {"handle":"KoroushAK","id":"2128504309004570678","asset":"BTC","direction":"below","strike":50000,"window":14,"open":true,"quote":"Right now round psychological levels are our best targets. 55k, 50k, 45k etc..."},
+    {"handle":"CryptoTony__","id":"2128790916727017641","asset":"BTC","direction":"below","strike":45000,"window":14,"open":true,"quote":"If we fail to hold here then $45,000 is the next level to watch for a bounce."}
+  ]
+}
