@@ -1,0 +1,9 @@
+node_modules
+.next
+.data-local
+*.tsbuildinfo
+next-env.d.ts
+keys/
+*.json.key
+devnet-wallet.json
+.env*
