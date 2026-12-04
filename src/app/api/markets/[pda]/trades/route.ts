@@ -5,7 +5,17 @@ export async function GET(_r: Request, { params }: { params: Promise<{ pda: stri
   const rec = db.market(pda);
   if (!rec) return json({ error: "not found" }, 404);
   try {
-    const hist = await chain.fetchSwapHistory(pda);
+    const expected = db.bets(pda).filter((b: any) => !!b.sig).length;
+    let hist: any = null, lastErr: any = null;
+    for (let i = 0; i < 4; i++) {
+      try {
+        hist = await chain.fetchSwapHistory(pda);
+        lastErr = null;
+        if (hist.trades.length >= Math.min(expected, 1) || i === 3) break; // RPC history can lag a beat behind a fresh bet
+      } catch (e) { lastErr = e; }
+      await new Promise((r) => setTimeout(r, 900));
+    }
+    if (!hist) throw lastErr;
     return json({
       seed: hist.seed,
       trades: hist.trades,

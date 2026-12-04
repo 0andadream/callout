@@ -24,7 +24,7 @@ export default function MarketClient({ pda }: { pda: string }) {
 
   const load = () => {
     fetch(`/api/markets/${pda}`).then((r) => r.json()).then(setD);
-    fetch(`/api/markets/${pda}/trades`).then((r) => r.json()).then((j) => { if (j.seed) setTape(j); });
+    fetch(`/api/markets/${pda}/trades`).then((r) => r.json()).then((j) => { if (j.seed) setTape(j); if (j.error) setTimeout(load, 2500); });
   };
   useEffect(() => { load(); const t = setInterval(load, 15000); const c = setInterval(() => setNow(Date.now()), 1000); return () => { clearInterval(t); clearInterval(c); }; }, [pda]);
   useEffect(() => { import("@/components/burner").then((b) => setKp(b.getBurner())); }, []);
