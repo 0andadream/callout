@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     const { market, existing } = await callout.createFromClaim({ post, claim, caller, via: "web" });
     const m = await chain.fetchMarket(market.pda).catch(() => null);
     const v = marketView(market, m);
-    const replyText = `${market.author ? "@" + market.author.handle + " " : ""}called it. now back it 👇\n\n${market.claim.question}\nYES ${Math.round(v.yesPrice * 100)}% · settles on Pyth, no admin\n\n${v.page}`;
+    const replyText = `${market.author ? "@" + market.author.handle + " " : ""}called it. now back it 👇\n\n${market.claim.question}\nYES ${Math.round(v.yesPrice * 100)}% · settles on Pyth, no admin\n\n${v.blink}`;
     db.patchMarket(market.pda, { replyText });
     return json({ market: v, existing, replyText });
   } catch (e: any) { return json({ error: String(e?.message || e) }, 400); }

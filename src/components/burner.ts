@@ -17,7 +17,7 @@ export function exportBurner() { return localStorage.getItem(KEY); }
 async function post(url: string, body: any) {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json();
-  if (!r.ok || j.error) throw new Error(j.error || `HTTP ${r.status}`);
+  if (!r.ok || j.error || j.message && r.status >= 400) throw new Error(j.error || j.message || `HTTP ${r.status}`);
   return j;
 }
 export const api = { post };

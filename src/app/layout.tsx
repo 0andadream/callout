@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import Shell from "@/components/Shell";
 const SITE = process.env.SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -21,21 +22,14 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
+export const viewport = { themeColor: "#09090b", width: "device-width", initialScale: 1 };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const cluster = /^mainnet/.test(process.env.SOLANA_CLUSTER || "") ? "mainnet" : "devnet · test money";
   return (
     <html lang="en">
       <body>
-        <div className="wrap">
-          <nav className="nav">
-            <a href="/" className="logo"><img src="/icon.png" width={36} height={36} alt="Callout" />CALLOUT</a>
-            <a className="l" href="/#markets">Markets</a>
-            <a className="l" href="/receipts">Receipts</a>
-            <a className="l" href="/how">How it settles</a>
-            <span style={{ marginLeft: "auto" }} className="pill">{process.env.SOLANA_CLUSTER === "mainnet" || /^mainnet/.test(process.env.SOLANA_CLUSTER || "") ? "mainnet" : "devnet · test money"}</span>
-          </nav>
-          {children}
-          <div className="foot">Callout · markets priced by pm-AMM (Predict) · settled by Pyth · built on Solana. Devnet build: all money is test mUSDC.</div>
-        </div>
+        <Shell cluster={cluster}>{children}</Shell>
       </body>
     </html>
   );

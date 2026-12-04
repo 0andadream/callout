@@ -1,20 +1,22 @@
 export function timeLeft(s: number) {
   if (s <= 0) return "closed";
   const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-  return d ? `${d}d ${h}h left` : h ? `${h}h ${m}m left` : `${m}m ${Math.floor(s % 60)}s left`;
+  if (d > 0) return `${d}d ${h}h`;
+  if (h > 0) return `${h}h ${m}m`;
+  return `${m}m`;
 }
-export default function MarketCard({ m }: { m: any }) {
+
+export default function MarketRow({ m }: { m: any }) {
   const yes = Math.round(m.yesPrice * 100);
   return (
-    <a className="card mk" href={`/m/${m.pda}`}>
-      <div className="who">{m.author ? `@${m.author.handle} called it` : "manual call"}{m.caller ? ` · called out by @${m.caller}` : ""}</div>
-      <div className="qq">{m.question}</div>
-      {m.resolution ? (
-        <div className={m.resolution.side === "yes" ? "ok" : "err"} style={{ fontFamily: "Unbounded" }}>SETTLED {m.resolution.side.toUpperCase()} · {m.claim.asset} ${Number(m.resolution.price).toFixed(2)}</div>
-      ) : (
-        <div className="mini"><i style={{ width: `${yes}%` }} /></div>
-      )}
-      <div className="meta"><span>YES {yes}% · NO {100 - yes}%</span><span>{m.resolution ? "resolved" : timeLeft(m.secondsLeft)}</span></div>
+    <a className="mk-row" href={`/m/${m.pda}`}>
+      <div>
+        <div className="qq">{m.question}</div>
+        <div className="who">{m.author ? `@${m.author.handle}` : "manual"}{m.resolution ? " · settled" : ""}</div>
+      </div>
+      <div className="pct y num">{m.resolution ? (m.resolution.side === "yes" ? "YES" : "NO") : `${yes}¢`}</div>
+      <div className="pct n num">{m.resolution ? "" : `${100 - yes}¢`}</div>
+      <div className="meta">{m.volume ? `${m.volume} mUSDC` : "—" } · {m.resolution ? "resolved" : timeLeft(m.secondsLeft)}</div>
     </a>
   );
 }

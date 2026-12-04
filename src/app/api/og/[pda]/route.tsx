@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { db, chain } from "@/lib/server";
+import { db, chain, SITE } from "@/lib/server";
 export const dynamic = "force-dynamic";
 export async function GET(_r: Request, { params }: { params: Promise<{ pda: string }> }) {
   const { pda } = await params;
@@ -8,31 +8,31 @@ export async function GET(_r: Request, { params }: { params: Promise<{ pda: stri
   const s = m ? chain.summarize(m) : null;
   const yes = Math.round((s ? s.yesPrice : (rec?.seedBps || 5000) / 10000) * 100);
   const q = rec?.claim?.question || "Callout";
-  const who = rec?.author?.handle ? `@${rec.author.handle}` : "a CT caller";
+  const who = rec?.author?.handle ? `@${rec.author.handle} called it` : "A Callout market";
   const res = rec?.resolution;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0b0b0f", color: "#f4f1ea", padding: 56, fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 30, color: "#f4f1ea", letterSpacing: 2 }}>
-          <img src={`${process.env.SITE_URL || "http://localhost:3000"}/icon.png`} width={48} height={48} style={{ borderRadius: 12 }} /> CALLOUT
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#09090b", color: "#ececef", padding: "56px 64px", fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 22, fontWeight: 600, letterSpacing: -0.5 }}>
+          <img src={`${SITE}/icon.png`} width={44} height={44} style={{ borderRadius: 10 }} /> Callout
         </div>
-        <div style={{ display: "flex", fontSize: 30, marginTop: 34, color: "#9a968c" }}>{who} called it</div>
-        <div style={{ display: "flex", fontSize: 76, fontWeight: 800, lineHeight: 1.05, marginTop: 10 }}>{q}</div>
-        <div style={{ display: "flex", marginTop: "auto", gap: 18 }}>
+        <div style={{ display: "flex", fontSize: 22, marginTop: 36, color: "#8e8e98" }}>{who}</div>
+        <div style={{ display: "flex", fontSize: 54, fontWeight: 700, lineHeight: 1.1, marginTop: 8, letterSpacing: -1.5 }}>{q}</div>
+        <div style={{ display: "flex", marginTop: "auto", gap: 12, alignItems: "center" }}>
           {res ? (
-            <div style={{ display: "flex", fontSize: 54, fontWeight: 800, padding: "18px 30px", borderRadius: 18, background: res.side === "yes" ? "#c6ff3d" : "#ff4d6d", color: "#0b0b0f" }}>
-              SETTLED {res.side.toUpperCase()} · ${res.price.toFixed(2)}
+            <div style={{ display: "flex", fontSize: 32, fontWeight: 700, padding: "12px 20px", borderRadius: 10, background: res.side === "yes" ? "#c6ff3d" : "#ff4d7a", color: "#111" }}>
+              Settled {res.side.toUpperCase()} · ${res.price.toFixed(2)}
             </div>
           ) : (
             <>
-              <div style={{ display: "flex", fontSize: 54, fontWeight: 800, padding: "18px 30px", borderRadius: 18, background: "#c6ff3d", color: "#0b0b0f" }}>YES {yes}%</div>
-              <div style={{ display: "flex", fontSize: 54, fontWeight: 800, padding: "18px 30px", borderRadius: 18, background: "#ff4d6d", color: "#0b0b0f" }}>NO {100 - yes}%</div>
+              <div style={{ display: "flex", fontSize: 32, fontWeight: 700, padding: "12px 20px", borderRadius: 10, background: "#c6ff3d", color: "#111" }}>YES {yes}¢</div>
+              <div style={{ display: "flex", fontSize: 32, fontWeight: 700, padding: "12px 20px", borderRadius: 10, background: "#ff4d7a", color: "#14050a" }}>NO {100 - yes}¢</div>
             </>
           )}
-          <div style={{ display: "flex", fontSize: 26, color: "#9a968c", marginLeft: "auto", alignSelf: "flex-end" }}>settles on Pyth · pm-AMM · Solana</div>
+          <div style={{ display: "flex", fontSize: 18, color: "#6a6a74", marginLeft: "auto" }}>Settles on Pyth</div>
         </div>
       </div>
     ),
-    { width: 1200, height: 1200 * 0.5 + 30 },
+    { width: 1200, height: 630 },
   );
 }

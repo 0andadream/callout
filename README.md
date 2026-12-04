@@ -15,7 +15,8 @@ Every "SOL to 100 by Friday" on your timeline becomes a live YES/NO market on So
 Live site (devnet, test money only): [https://callout.up.railway.app](https://callout.up.railway.app)
 
 - `/` is the landing page. Paste an X post link (or type a call) and Callout reads the asset, the price and the date, prices it off Pyth, and opens the market.
-- `/m/<market>` is the market page: odds, YES/NO in one tap with gas paid for you, the Blink, a Post-on-X button, and the on-chain proof.
+- `/m/<market>` is the market page: odds over time, YES/NO in one tap with gas paid for you, and the on-chain proof.
+- `/b/<market>` is the Blink: a compact action card you can share. Connect Phantom, Solflare or Backpack (including mobile deep links), or bet with a test wallet in the browser.
 - `/receipts` is the scoreboard. Real CT posts, real calls, checked against real prices. Open calls get a button to open a market on them.
 - `/how` explains exactly how a market settles, including what is still trusted.
 - `/actions.json` and `/api/actions/bet/<market>` are the Solana Action endpoints behind the Blink.
@@ -44,7 +45,7 @@ On the live site:
 2. Confirm the preview reads it right: asset, above/below, strike, deadline, Pyth spot, and the opening odds. Every field is editable.
 3. Hit **Open the market**. You get the market address, the create tx, and a suggested reply with the Blink link.
 4. On the market page, tap **YES** or **NO**. A test wallet is made in your browser and funded with 50 mUSDC. It holds 0 SOL; the keeper pays the fee, you sign for your own mUSDC.
-5. Tap **Open Blink** to see the same bet rendered as a Solana Action on dial.to.
+5. Tap **Open Blink** (or share `/b/<market>`) to get the action card. On a phone, connect a wallet or use the test-wallet path. The same link unfurls on X with the question and odds.
 6. After the deadline, anyone can press **Settle now** (or wait for the keeper). The resolve tx carries a memo with the Pyth price, publish time, slot and feed account it used.
 7. Winners press **Claim**: 1 mUSDC per winning share.
 8. Open `/receipts`.
@@ -122,7 +123,8 @@ At the deadline the keeper (or anyone, via `/api/resolve/<market>`) reads the Py
 
 - **The resolver is a key.** pm-AMM lets only the market authority resolve, so today that is the keeper. The rule is public and deterministic and every resolve carries its Pyth proof, but it is not trustless yet. Next: make the authority a PDA of a small program that reads the Pyth account itself.
 - **Caller fee share is planned, not live.** pm-AMM sends half the 2% fee to the market creator. Today that is the keeper; routing it to the caller needs the PDA authority above.
-- **X unfurl.** The Blink works on dial.to now. Inline rendering in the X feed needs Dialect registry approval (email hello@dialect.to) and a Blink-capable wallet extension; Phantom has dropped Blink rendering.
+- **X unfurl.** Share the `/b/<market>` link. It carries a `summary_large_image` card (question + odds). Inline Blink rendering inside the X feed still needs Dialect registry approval (email hello@dialect.to) and a Blink-capable extension; Phantom has dropped Blink rendering.
+- **dial.to.** The usual interstitial (`https://dial.to/?action=solana-action:<action-url>&cluster=devnet`) is currently down — Vercel returns `DEPLOYMENT_PAUSED` for the whole dial.to deployment (any URL, including the homepage). The Action API itself is fine. Callout’s own `/b/<market>` page is the working Blink.
 - **Price calls only.** "ETH looks weak" isn't a call. No number and no direction, no market.
 - **Devnet.** All money is test mUSDC.
 

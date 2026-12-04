@@ -25,7 +25,9 @@ export const ACTION_HEADERS: Record<string, string> = {
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...headers } });
 export const actionJson = (body: unknown, status = 200) => json(body, status, ACTION_HEADERS);
-export const blinkUrl = (pda: string) =>
+export const blinkUrl = (pda: string) => `${SITE}/b/${pda}`;
+/** Dialect interstitial — currently paused (Vercel DEPLOYMENT_PAUSED). Kept for docs only. */
+export const dialectBlinkUrl = (pda: string) =>
   `https://dial.to/?action=${encodeURIComponent(`solana-action:${SITE}/api/actions/bet/${pda}`)}${/^mainnet/.test(process.env.SOLANA_CLUSTER || "") ? "" : "&cluster=devnet"}`;
 
 export function clientIp(req: Request) {
@@ -51,5 +53,9 @@ export function marketView(rec: any, onchain: any) {
     secondsLeft: s ? s.secondsLeft : Math.max(0, rec.claim.deadline - Date.now() / 1000), yesMint: s?.yesMint, noMint: s?.noMint,
     bets: bets.length, traders: new Set(bets.map((b: any) => b.user)).size, volume,
     blink: blinkUrl(rec.pda), page: `${SITE}/m/${rec.pda}`, explorer: chain.explorer("account", rec.pda),
+    history: [
+      { t: rec.createdAt, yes: rec.seedBps / 10000 },
+      ...bets.filter((b: any) => typeof b.yesPrice === "number").map((b: any) => ({ t: b.ts, yes: b.yesPrice })),
+    ],
   };
 }

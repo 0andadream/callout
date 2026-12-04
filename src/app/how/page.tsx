@@ -2,9 +2,9 @@ import { chain } from "@/lib/server";
 export const metadata = { title: "How Callout settles · Callout" };
 export default function How() {
   return (
-    <main style={{ maxWidth: 760 }}>
-      <section className="hero"><h1 style={{ fontSize: 54 }}>How it settles.</h1></section>
-      <div className="card" style={{ lineHeight: 1.6, fontSize: 17 }}>
+    <main>
+      <section className="hero"><h1>How it settles.</h1></section>
+      <div className="prose">
         <p><b>The market.</b> Each call is a binary market on the open pm-AMM engine by Predict (program <span className="mono">{chain.PROGRAM_ID.toBase58()}</span>). Liquidity follows Paradigm’s dynamic pm-AMM, so there’s no order book and odds move with every bet. Opening odds are the fair value under the same Gaussian model, using the live Pyth price.</p>
         <p><b>The rule.</b> Every market is fixed at creation: asset, strike, above/below, deadline, and the Pyth price account. It’s written into the create transaction’s memo, so it can’t be changed later.</p>
         <p><b>The oracle.</b> At the deadline the Callout keeper reads the Pyth push-feed account for that asset on Solana (a PriceUpdateV2 account owned by Pyth’s receiver program) and settles YES if the price beats the strike. It writes the price, publish time and account into the settlement transaction’s memo. Anyone can trigger settlement, and anyone can check it against the Pyth account.</p>
